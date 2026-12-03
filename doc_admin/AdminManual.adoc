@@ -140,8 +140,13 @@ Open Hospital is a client application that can be used in three different ways:
 
 TIP: PORTABLE mode can be also used to test the application.
 
+These three ways to use the software mainly apply to the desktop version. Open Hospital also has a web version.
+
+[#Desktop]
+=== 2.1 OH - Desktop application installation
+
 [#client]
-=== 2.1 OH - CLIENT mode
+==== 2.1.1 OH - CLIENT mode
 
 In this mode, the application will need a Server with a DBMSfootnote:[DataBase Management System] to store the data. 
 
@@ -165,14 +170,14 @@ The Administrator/Installer tasks are hereby listed:
 ** Copy the newly configured package on every client
 
 [#prereq]
-==== 2.1.1 Prerequisites - Software compatibility matrix
+===== 2.1.1.1 Prerequisites - Software compatibility matrix
 
 Before starting, check the following software compatibility matrix to verify the external software versions needed to run Open Hospital and the current available extended features for every version, architecture, and operating system.
 include::./OH_software_compatibility_matrix.adoc[]
 
 
 [#jre]
-==== 2.1.2 Java Runtime Environment (JRE)
+===== 2.1.1.2 Java Runtime Environment (JRE)
 
 Depending on the operating system, there are different ways to install the Java Runtime Environment (JRE).
 The **oh.sh / oh.bat** scripts can be used to download and install the latest JRE available; it is also possible to install it
@@ -181,7 +186,7 @@ manually, following the specific instructions for the operating system being use
 NOTE: See OH Software Compatibility Matrix to identify the correct Java version.
 
 [#database-server]
-==== 2.1.3 Database Server
+===== 2.1.1.3 Database Server
 
 Depending on the operating system, there are several software tools to install and manage a MariaDB/MySQL database server. In most cases just a standard installation package of the software is needed, paying attention to configuration options during the installation process.
 
@@ -190,7 +195,7 @@ NOTE: See OH Software Compatibility Matrix to identify the correct MariaDB / MyS
 NOTE: MariaDB is the preferred alternative for the DBMS.
 
 
-===== 2.1.3.1 MariaDB/MySQL - Server installation
+====== 2.1.1.3.1 MariaDB/MySQL - Server installation
 
 Please refer to the latest MariaDB/MySQL Server online documentation for downloadfootnote:[https://mariadb.org/download/] and installationfootnote:[https://mariadb.org/documentation/] information while using this document.
 
@@ -223,7 +228,7 @@ The prompt means that a successful connection to the database server instance ha
 NOTE: If the terminal does not reply as above most probably during installation the *Include Bin Directory in Windows PATH* option was not selected and therefore Windows can not find the mysql command. If this is the case add the path manually by searching "system variables" in the Control Panel or append the full path to the "mysql" command (e.g., "C:\Program Files\MySQL\MySQL Server 5.0\bin\mysql" [with the quotes]). Another option is to uninstall and reinstall MySQL with the *Include* option selected.
 
 
-===== 2.1.3.2 MariaDB/MySQL - Configuration
+====== 2.1.1.3.2 MariaDB/MySQL - Configuration
 
 Please use the following configuration values for MariaDB/MySQL server in _my.cnf_ config file. Values can be adjusted and adapted to the hardware resources available.
 Config file can be _my.ini_ or _my.cnf_; default for Windows MariaDB is _my.ini_ located at "C:\Program Files\MariaDB-[VERSION]\data\"
@@ -267,7 +272,7 @@ read_buffer = 2M
 write_buffer = 2M
 ----
 
-===== 2.1.3.3 MariaDB/MySQL - Networking
+====== 2.1.1.3.3 MariaDB/MySQL - Networking
 
 If deployed in a client-server, networked configuration, the database server must be configured to listen on the network interface connected to the local LAN; this can be achieved by editing the MariaDB/MySQL's config file, _my.cnf_, and setting the "bind-address" parameter. For example, if you want the database server to listen on all the available network interfaces / IP addresses:
 
@@ -297,7 +302,7 @@ bind-address = 192.168.1.100
 ----
 
 [#ohdatabase-creation]
-==== 2.1.4 OH - Database creation
+===== 2.1.1.4 OH - Database creation
 
 To create the Open Hospital database, a MySQL client and a set of SQL script files found under the _sql/_ folder are needed.
 
@@ -409,7 +414,7 @@ MariaDB> quit;
 NOTE: Remember to set the updated database password also in the Open Hospital configuration files and startup scripts **oh.sh / oh.ps1**.
 
 [#setup]
-==== 2.1.5 OH - CLIENT configuration
+===== 2.1.1.5 OH - CLIENT configuration
 
 To set up the database connection for Open Hospital, edit and configure the database settings in the **oh.sh / oh.ps1** startup scripts.
 
@@ -461,7 +466,7 @@ NOTE: These settings are required for every Open Hospital installation/client.
 More information on these files can be found in the <<configuration,3. Configuration>> section.
 
 [#run]
-==== 2.1.6 OH - Startup and run
+===== 2.1.1.6 OH - Startup and run
 
 The Open Hospital software is now ready to be run by executing the proper launcher command:
 
@@ -489,7 +494,7 @@ chmod 755 ./oh.sh
 NOTE: Remember to review your setup in the Open Hospital configuration files and startup scripts **oh.sh / oh.ps1**.
 
 [#portable]
-=== 2.2 OH - PORTABLE mode
+==== 2.1.2 OH - PORTABLE mode
 
 Open Hospital is a Java software program and it is portable by definition. The *PORTABLE* mode described in this chapter refers to the possibility of using OH as a self-contained package that includes Java, MariaDB/MySQL Server and all the data, without requiring any software installation. The package can be used on a single computer and used everywhere just by copying a folder - even onto an USB stick - carrying together all the saved data.
 
@@ -519,14 +524,14 @@ where only a single computer is available. If the facility is large and more cli
 include::https://raw.githubusercontent.com/informatici/openhospital/master/oh-bundle/OH-README.md[lines=28..429,leveloffset=+2]
 
 [#server]
-=== 2.3 OH - SERVER mode (portable)
+==== 2.1.3 OH - SERVER mode (portable)
 
 Open Hospital can be launched in SERVER (portable) mode. SERVER mode launches a local instance of the database server and listens for connections from other clients.
 This mode is useful to test/simulate a client/server configuration or networked environment; it is not suggested for production setup.
 To setup a complete client / server configuration, refer to chapter <<database-server,2.1.3 - Database Server>>
 
 [#backup-restore]
-=== 2.4 Backup & Restore
+==== 2.1.4 Backup & Restore
 
 Backup of the Open Hospital database can be performed in several ways.
 
@@ -537,7 +542,7 @@ Restoring the Open Hospital database can also be performed in several ways.
 NOTE: The easiest way is to use the provided scripts: on Linux execute *oh.sh -e*, on Windows launch *oh.bat* and choose the option *e*.
 
 [#backup-data]
-==== 2.4.1 Backup of database (alternative with MySQL Workbench®)
+===== 2.1.4.1 Backup of database (alternative with MySQL Workbench®)
 
 There are several ways to back up and restore *data* with MySQL. The recommended method is to use a common MySQL client such as MySQL Workbench®:
 
@@ -562,7 +567,7 @@ image:image22.png[image,width=642,height=461]
 image:image22a.png[image,width=642,height=461]
 
 [#restore-data]
-==== 2.4.2 Restore of database (alternative with MySQL Workbench®)
+===== 2.1.4.2 Restore of database (alternative with MySQL Workbench®)
 
 To restore database data with MySQL Workbench®:
 
@@ -575,14 +580,14 @@ To restore database data with MySQL Workbench®:
 . Click the *Start Import* button at the right bottom corner of the window.
 
 
-==== 2.4.3 Backup of OH code and settings
+===== 2.1.4.3 Backup of OH code and settings
 
 Backup of the Open Hospital *code and settings* can be performed by saving the *"oh"* folder (configuration files are found under the *"oh/rsc"* folder).
 
 Backup of the client *data files*, useful for "PORTABLE" mode, can be performed by saving/copying the *"data"* folder (including all subfolders) found under the main OH installation path
 
 [#folders]
-=== 2.5 Folders and directory structure
+==== 2.1.5 Folders and directory structure
 
 Open Hospital has a folder tree hierarchy which is shown here, where *_<version>_* is replaced with the current Open Hospital version, *_<operating_system>_* with windows or linux and *_<arch>_* with the OS architecture (32 or 64bit):
 
@@ -622,13 +627,237 @@ Depending on the chosen operating system and architecture, the needed external a
 ** _zulu11.<version>-<operating_system>_<arch>/ - Java Virtual Machine
 ** _mariadb-<version>-<arch>/ or _mysql-<version>-<arch>-<build>/_ - MySQL Server or MariaDB Server
 
-=== 2.6 Appearance
+==== 2.1.6 Appearance
 
 Open Hospital's main menu appearance can be customized by adding a logo of choice. To test the feature, rename the image file _logo_hospital_example.png_ found in the _oh/rsc/images_ folder to _logo_hospital.png_:
 
 image:OH-main_menu_logo.png[OH main menu]
 
 The custom logo has to be a 100x100 pixel png image file.
+
+[#Web]
+=== 2.2 OH - Web application installation
+
+[#webPrereq]
+==== 2.2.1 Prerequisites
+To install Open Hospital web version, we'll need to download sources from official repositories on GitHub and build them. Open Hospital requires *Java 17* or newest version and uses Maven as package manager. You'll also need Node.js 20 or later and bun as the package manager to compile the user interface (UI).
+
+==== 2.2.2 Build Open Hospital Web API and UI
+If you have Git installed, use it to clone the Open Hospital Core and API from GitHub:
+
+[source,shell]
+----
+C:\OpenHospital> git clone https://github.com/informatici/openhospital-core.git
+C:\OpenHospital> git clone https://github.com/informatici/openhospital-api.git
+# Checkout to the tag that is compatible with the desktop application version 
+# you have installed. If you have installed v1.15.2, then checkout to the tag v1.15.2
+C:\OpenHospital> cd openhospital-core && git checkout v1.15.2
+C:\OpenHospital> cd openhospital-api && git checkout v1.15.2
+----
+
+If you don't have Git installed, you can download source archives: *CORE* and *API*. When the download is completed, extract the zip files.
+
+NOTE: Make sure to download the version that is compatible with the desktop application version you've installed. If you've installed v1.15.2, download the same version for the *CORE* and *API*.
+
+Next navigate to the Core source code root directory and run *\mvnw.cmd clean install* , or if you have Maven installed system wide, you can run *mvn clean install* instead.
+
+[source,shell]
+----
+C:\OpenHospital> cd openhospital-core
+C:\OpenHospital\openhospital-core> .\mvnw.cmd clean install -DskipTests
+----
+
+Wait for the build to complete and after, navigate to the API source code root directory.
+
+[source,shell]
+----
+C:\OpenHospital\openhospital-core> cd ..\openhospital-api
+----
+
+Rename .dist files in the folder rsc.
+
+[source,shell]
+----
+C:\OpenHospital\openhospital-api\rsc> ren application.properties.dist application.properties
+C:\OpenHospital\openhospital-api\rsc> ren database.properties.dist database.properties
+C:\OpenHospital\openhospital-api\rsc> ren log4j2-spring.properties.dist log4j2-spring.properties
+C:\OpenHospital\openhospital-api\rsc> ren settings.properties.dist settings.properties
+----
+
+Update the config file rsc/application.properties to set the JWT secret. You can use any text editor (e.g.: gedit).
+
+NOTE: Your JWT secret must be at least 65 characters.
+
+Next you have to set the database configuration in the config database.properties. You must use the same configuration you specified on section <<database-server,2.1.1.3>>. When it's done, now build the API using .\mvnw.cmd clean install:
+
+[source,shell]
+----
+C:\OpenHospital\openhospital-api> .\mvnw.cmd clean install -DskipTests
+----
+
+Wait for the build to finish.
+
+At this level you can start the API to ensure that the configuration you've applied is correct. Move to target folder and run the following command, as specified in the official documentation, to start the API:
+
+[source,shell]
+----
+C:\OpenHospital\openhospital-api> cd target
+C:\OpenHospital\openhospital-api\target> java -cp "openhospital-api-0.1.0.jar;rsc/;static/" org.springframework.boot.loader.launch.JarLauncher
+----
+
+If you see the following output, you've successfully built the API.
+
+image:image70.png[BuildSuccess.png,width=670,height=250]
+
+*Stop the API using Ctrl+C.*
+
+The next step is to build the UI. You need to have *Node.js 20* or latest version installed. Download Node.js installer for Windows and use it to install Node.js.
+
+Navigate to the UI source code root directory, install dependencies and build it.
+
+[source,shell]
+----
+C:\OpenHospital\openhospital-api> cd ..\openhosptial-ui
+# Checkout to the tag that is compatible with the desktop application version 
+# you've installed. If you've installed v1.15.2, then checkout to the tag v1.15.2
+C:\OpenHospital\openhospital-ui> git checkout v1.15.2
+# Install dependencies
+C:\OpenHospital\openhospital-ui> bun i
+# Here we use the environment variable REACT_APP_BASE_PATH to set the address of the backend
+# Assuming the API will be running on port 8082, use the following command tu build the UI
+C:\OpenHospital\openhospital-ui> $env:REACT_APP_BASE_PATH="http://{ip-address}:8082"; bun run build
+----
+
+NOTE: {ip-address} is the IP address of the server in your network
+
+Wait for the build to finish. Then try to start the UI using serve :
+
+[source,shell]
+----
+# Install serve
+C:\OpenHospital\openhospital-ui> bun install -g serve
+# Run the build of Open Hospital UI using serve
+C:\OpenHospital\openhospital-ui> serve -s .\build -p 3000
+----
+
+Open your browser and navigate to http://localhost:3000, you should see the login page of Open Hospital.
+
+==== 2.2.3 Create a service to automatically start the API
+
+Now create a service so that you can add it to the services daemon to easily manage the Open Hospital API. Start by downloading NSSM(https://nssm.cc/release/nssm-2.24.zip). Next unzip and move it to C: drive (C:\nssm-2.24\). Move to NSSM folder:
+
+[source,shell]
+----
+cd C:\nssm-2.24\win64
+----
+
+Run the command to install a service for Open Hospital API:
+
+[source,shell]
+----
+C:\nssm-2.24\win64> .\nssm.exe install OpenHospitalAPI
+----
+
+The NSSM service installer window will show. Fill it with the following information:
+
+In the Application tab:
+
+* Path: C:\Program Files\Java\jdk-17.0.4.1\bin\java.exe (Path to your Java executable)
+* Startup directory: C:\OpenHospital\openhospital-api\target (Path to the folder where OpenHospital build is located)
+* Arguments: -cp "openhospital-api-0.1.0.jar;rsc/;static/" org.springframework.boot.loader.launch.JarLauncher --server.port=8082 --server.address=0.0.0.0 --api.host=localhost:8082 --api.protocol=http
+
+In the Details tab:
+
+* Display name: Open Hospital API
+* Description: Open Hospital API service
+* Startup type: Make sure Automatic is selected
+
+Here are the different tabs:
+
+image:image71.png[ApiServiceConfig.png,width=400,height=200]
+
+image:image72.png[ApiServiceDetails.png,width=400,height=200]
+
+Then click on the button Install service. You should see a windows informing you that the service has been installed.
+
+image:image73.png[ApiServiceInstalled.png,width=400,height=200]
+
+Next open Windows Services Manager. You can use the shortcut Windows+R and enter :
+services.msc
+
+image:image74.png[ServicesManager.png,width=400,height=200]
+
+Locate OpenHospital API service in Windows Services Manager, right click on it and start the service.
+
+image:image75.png[ServiceStart.png,width=670,height=300]
+
+Wait a few seconds (about 40 seconds), then open the browser and enter the URL http://[localhost | {ip-address}]:8082/swagger-ui/index.html. You should see the API specs.
+
+image:image76.png[SwaggerUI.png,width=670,height=300]
+
+==== 2.2.3 Create a service to automatically start the UI
+
+To run the Open Hospital UI, we will use serve. Copy everything in the build folder in Open Hospital UI source code folder to the folder ui:
+
+[source,shell]
+----
+C:\OpenHospital> New-Item -Path "build" -ItemType Directory
+C:\OpenHospital> New-Item -Path "build\ui" -ItemType Directory
+C:\OpenHospital> Copy-Item -Path ".\openhospital-ui\build\*" -Destination ".\build\ui\" -Recurse
+----
+
+Try to run the UI using serve:
+
+[source,shell]
+----
+C:\OpenHospital> cd build
+C:\OpenHospital\build> serve -s .\ui -p 3000
+----
+
+Open your browser and navigate to http://localhost:3000. If you see Open Hospital login page, you're able to run the UI. Then stop the process using Ctrl+C. Next, configure Open Hospital UI to automatically start on computer startup.
+
+Use NSSM to install OpenHospital UI service. Move to NSSM folde
+
+[source,shell]
+----
+cd C:\nssm-2.24\win64>
+----
+
+Run the command to install a service for Open Hospital UI:
+
+[source,shell]
+----
+C:\nssm-2.24\win64> .\nssm.exe install OpenHospitalUI
+----
+
+The NSSM service installer window will show. Fill it with the following information:
+
+In the Application tab:
+
+* Path: /path/to/serve/executable (Path to serve executable)
+
+If you've installed Node.js using the windows installer, serve executable is more likely to be located at  C:\Program Files\nodejs\serve.cmd.
+
+If you've installed Node.js using nvm, to find the path to serve executable, open the file explorer and paste %NVM_SYMLINK% in the location bar and press Enter.
+
+image:image77.png[Folder1.png,width=670,height=300]
+
+image:image78.jpg[Folder2.png,width=670,height=300]
+
+The path to serve executable will C:\Users\[user]\AppData\Roaming\nvm\[your-node-version]\serve.cmd.
+
+* Startup directory: C:\OpenHospital\build (Path to the folder where Open Hospital UI build is located)
+* Arguments: -s .\ui -l 3000
+
+In the Details tab:
+
+* Display name: Open Hospital UI
+* Description: Open Hospital Modern UI built with ReactJS
+* Startup type: Make sure Automatic is selected
+
+Then click on the button Install service. Next go to Windows Services Manager and start the service Open Hospital UI (same as you previously did for Open Hospital API service).
+
+Open your browser and navigate to http://localhost:3000. If you see Open Hospital login page, you're done with the automation.
 
 [#configuration]
 == 3 Configuration
